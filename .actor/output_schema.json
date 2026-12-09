@@ -1,0 +1,12 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Mexico ComprasMX tenders",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Tenders (dataset items)",
+            "description": "Flat JSON items, one per ComprasMX procurement procedure (licitación / invitación / adjudicación) with buyer, CUCoP partidas, status and key dates in ISO 8601 UTC-6.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

@@ -1,0 +1,80 @@
+{
+    "title": "Mexico ComprasMX tenders input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "keywords": {
+            "title": "Keywords (objeto de contratación)",
+            "type": "array",
+            "description": "Words or phrases searched in the tender name, expediente title and description of Mexico's ComprasMX procedures (accent- and case-insensitive; Spanish plurals are folded, so 'servicios' also matches 'SERVICIO'). A tender matches if ANY keyword matches. Leave empty to get every tender for the other filters. Examples: 'limpieza', 'vigilancia', 'medicamentos', 'software'.",
+            "editor": "stringList",
+            "prefill": ["servicios"],
+            "default": []
+        },
+        "cucopCodes": {
+            "title": "CUCoP codes (Clasificador Único de las Contrataciones Públicas)",
+            "type": "array",
+            "description": "Optional CUCoP filter. ComprasMX open data publishes the 5-digit partida específica (the first 5 digits of a CUCoP key), so a full CUCoP such as '33901001' or '33901-0001' matches every tender with partida 33901. Shorter prefixes also work: '339' (partida genérica), '33' (concepto). A tender matches if ANY code matches.",
+            "editor": "stringList",
+            "default": []
+        },
+        "procedureTypes": {
+            "title": "Procedure types (tipo de procedimiento)",
+            "type": "array",
+            "description": "Optional filter by Mexican procurement procedure under LAASSP / LOPSRM. 'Licitación Pública' (public tender), 'Invitación a cuando menos tres personas' (restricted invitation, ITP) or 'Adjudicación Directa' (direct award, incl. 'sin solicitud de cotización'). Empty = all types, including framework-agreement (acuerdo marco) call-offs and contracts between public entities.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": ["Licitación Pública", "Invitación a cuando menos tres personas", "Adjudicación Directa"]
+            },
+            "default": []
+        },
+        "status": {
+            "title": "Status",
+            "type": "string",
+            "description": "'active' = procedures still open to suppliers in ComprasMX (VIGENTE, EN ACLARACIONES, EN REPREGUNTAS, EN ATENCIÓN DE PREGUNTAS, PENDIENTE DE APERTURA, EN OSD) whose proposal submission deadline has not passed (Mexico City time). 'all' = every procedure of the year, including ADJUDICADO, DESIERTO, CANCELADO, SUSPENDIDO, EN APERTURA, EN EVALUACIÓN, etc.",
+            "editor": "select",
+            "enum": ["active", "all"],
+            "enumTitles": ["Active (open for proposals)", "All statuses (historical)"],
+            "default": "active"
+        },
+        "maxResults": {
+            "title": "Max results",
+            "type": "integer",
+            "description": "Maximum number of tenders returned (= maximum billable 'tender-record' events).",
+            "editor": "number",
+            "minimum": 1,
+            "maximum": 10000,
+            "default": 50
+        },
+        "sortBy": {
+            "title": "Sort by",
+            "type": "string",
+            "description": "'publication_desc' = newest published first. 'deadline_asc' = closest proposal submission deadline (fecha de presentación y apertura de proposiciones) first.",
+            "editor": "select",
+            "enum": ["publication_desc", "deadline_asc"],
+            "enumTitles": ["Newest publication first", "Closest submission deadline first"],
+            "default": "publication_desc"
+        },
+        "includeDrafts": {
+            "title": "Include call drafts (proyectos de convocatoria)",
+            "type": "boolean",
+            "description": "Also return 'PROYECTO DE CONVOCATORIA' records: draft tender documents published for public comment before the formal call. They have no dates yet. Output field record_type = 'call_draft'.",
+            "default": false
+        },
+        "year": {
+            "title": "Year (open-data file)",
+            "type": "integer",
+            "description": "ComprasMX open-data year to search (2025 or later). Default: current year in Mexico (in January, 'active' also checks the previous year).",
+            "editor": "number",
+            "minimum": 2025,
+            "maximum": 2100
+        },
+        "forceRefresh": {
+            "title": "Force refresh",
+            "type": "boolean",
+            "description": "Bypass the 6-hour cache and download the ComprasMX CSV again.",
+            "default": false
+        }
+    }
+}

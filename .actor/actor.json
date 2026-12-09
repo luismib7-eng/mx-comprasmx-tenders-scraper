@@ -1,1 +1,16 @@
-
+{
+    "actorSpecification": 1,
+    "name": "mx-comprasmx-tenders-scraper",
+    "title": "Mexico Government Tenders API - ComprasMX Licitaciones (MCP)",
+    "description": "Open and historical Mexican federal public procurement procedures (licitaciones públicas, invitaciones a cuando menos tres personas, adjudicaciones directas) from the official ComprasMX open data. Filter by keyword, CUCoP / partida, procedure type and status. Flat JSON for AI agents. Pay per tender.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "minMemoryMbytes": 256,
+    "maxMemoryMbytes": 1024,
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile"
+}

@@ -1,0 +1,230 @@
+{
+    "actorSpecification": 1,
+    "fields": {
+        "type": "object",
+        "properties": {
+            "tender_id": {
+                "type": "string",
+                "description": "Número de procedimiento / proyecto, e.g. LA-09-J0U-009J0U996-N-34-2026 (PC-... for call drafts)"
+            },
+            "expediente_code": {
+                "type": "string",
+                "description": "ComprasMX expediente code, e.g. E-2026-00129434"
+            },
+            "title": {
+                "type": "string",
+                "description": "Tender name (nombre del anuncio)"
+            },
+            "description": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "Tender description (descripción del anuncio), up to 2,000 chars"
+            },
+            "buying_entity": {
+                "type": "string",
+                "description": "Buying institution (dependencia / entidad)"
+            },
+            "buying_entity_acronym": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "Institution acronym, e.g. IMSS, CAPUFE"
+            },
+            "buying_unit": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "Buying unit (unidad compradora)"
+            },
+            "government_level": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "APF = federal public administration; GEM = state/municipal entity contracting with federal funds"
+            },
+            "state": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "Entidad federativa of the procedure"
+            },
+            "procedure_type": {
+                "type": "string",
+                "description": "Official procedure type as published, e.g. LICITACIÓN PÚBLICA"
+            },
+            "procedure_category": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "Normalized: Licitación Pública | Invitación a cuando menos tres personas | Adjudicación Directa | null"
+            },
+            "procedure_character": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "NACIONAL | INTERNACIONAL ABIERTO | INTERNACIONAL BAJO LA COBERTURA DE TRATADOS"
+            },
+            "contract_type": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "ADQUISICIONES | SERVICIOS | ARRENDAMIENTOS | OBRA PÚBLICA | SERVICIOS RELACIONADOS CON LA OBRA"
+            },
+            "record_type": {
+                "type": "string",
+                "description": "procedure | call_draft (proyecto de convocatoria)"
+            },
+            "cucop_codes": {
+                "type": "array",
+                "description": "5-digit partidas específicas = CUCoP prefix (full 8-digit CUCoP is not in the open data)",
+                "items": {
+                    "type": "string"
+                }
+            },
+            "status": {
+                "type": "string",
+                "description": "ComprasMX status, e.g. VIGENTE, EN ACLARACIONES, ADJUDICADO, DESIERTO, CANCELADO"
+            },
+            "publication_date": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "ISO 8601 UTC-6"
+            },
+            "clarification_meeting_date": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "Junta de aclaraciones, ISO 8601 UTC-6"
+            },
+            "submission_deadline": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "Presentación y apertura de proposiciones, ISO 8601 UTC-6"
+            },
+            "award_date": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "Scheduled fallo (award) date, ISO 8601 UTC-6"
+            },
+            "estimated_amount": {
+                "type": [
+                    "number",
+                    "null"
+                ],
+                "description": "Always null: ComprasMX open data does not publish estimated amounts for procedures"
+            },
+            "currency": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "Always null (no amount published)"
+            },
+            "source_url": {
+                "type": "string",
+                "description": "Public ComprasMX detail page"
+            },
+            "scraped_at": {
+                "type": "string",
+                "description": "ISO 8601 UTC-6 run time"
+            }
+        },
+        "required": [
+            "tender_id",
+            "expediente_code",
+            "title",
+            "buying_entity",
+            "procedure_type",
+            "record_type",
+            "cucop_codes",
+            "status",
+            "source_url",
+            "scraped_at"
+        ]
+    },
+    "views": {
+        "overview": {
+            "title": "Tenders",
+            "transformation": {
+                "fields": [
+                    "tender_id",
+                    "title",
+                    "buying_entity_acronym",
+                    "procedure_type",
+                    "status",
+                    "cucop_codes",
+                    "publication_date",
+                    "clarification_meeting_date",
+                    "submission_deadline",
+                    "state",
+                    "source_url"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "tender_id": {
+                        "label": "Tender ID",
+                        "format": "text"
+                    },
+                    "title": {
+                        "label": "Title",
+                        "format": "text"
+                    },
+                    "buying_entity_acronym": {
+                        "label": "Buyer",
+                        "format": "text"
+                    },
+                    "procedure_type": {
+                        "label": "Procedure",
+                        "format": "text"
+                    },
+                    "status": {
+                        "label": "Status",
+                        "format": "text"
+                    },
+                    "cucop_codes": {
+                        "label": "Partidas (CUCoP)",
+                        "format": "text"
+                    },
+                    "publication_date": {
+                        "label": "Published",
+                        "format": "text"
+                    },
+                    "clarification_meeting_date": {
+                        "label": "Clarifications",
+                        "format": "text"
+                    },
+                    "submission_deadline": {
+                        "label": "Deadline",
+                        "format": "text"
+                    },
+                    "state": {
+                        "label": "State",
+                        "format": "text"
+                    },
+                    "source_url": {
+                        "label": "ComprasMX",
+                        "format": "link"
+                    }
+                }
+            }
+        }
+    }
+}
