@@ -98,21 +98,21 @@ One flat item per procedure:
   "mcpServers": {
     "apify": {
       "command": "npx",
-      "args": ["-y", "@apify/actors-mcp-server", "--actors", "<your-username>/mx-comprasmx-tenders-scraper"],
+      "args": ["-y", "@apify/actors-mcp-server", "--actors", "mibaowlaw/mx-comprasmx-tenders-scraper"],
       "env": { "APIFY_TOKEN": "<YOUR_APIFY_TOKEN>" }
     }
   }
 }
 ```
 
-Or the hosted server: `https://mcp.apify.com/?actors=<your-username>/mx-comprasmx-tenders-scraper`.
+Or the hosted server: `https://mcp.apify.com/?tools=mibaowlaw/mx-comprasmx-tenders-scraper`.
 
 Example prompts: *"Open Mexican government tenders for cleaning services closing this week"*, *"Licitaciones públicas vigentes de IMSS para medicamentos"*, *"Active ComprasMX tenders with CUCoP partida 33801 (vigilancia)"*.
 
 ## API example
 
 ```bash
-curl -X POST "https://api.apify.com/v2/acts/<your-username>~mx-comprasmx-tenders-scraper/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+curl -X POST "https://api.apify.com/v2/acts/mibaowlaw~mx-comprasmx-tenders-scraper/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"keywords":["limpieza"],"maxResults":5,"sortBy":"deadline_asc"}'
 ```
@@ -136,7 +136,9 @@ All Actors in this suite run on lightweight HTTP (no browser overhead), return f
 | :--- | :--- | :--- | :--- |
 | **[Mexico SAT 69-B EFOS Blacklist Checker](https://apify.com/mibaowlaw/mx-sat-69b-checker)** | SAT (Art. 69-B CFF) | RFC compliance, KYC, supplier due diligence | `$5.00 / 1,000` checks |
 | **[Mexico DOF Intelligence Scraper](https://apify.com/mibaowlaw/mx-dof-intelligence-scraper)** | Diario Oficial de la Federación | Daily regulatory monitoring & clean Markdown for RAG | `$10.00 / 1,000` documents |
-| **[Mexico Gas Prices API (CNE)](https://apify.com/mibaowlaw/mx-fuel-prices-cne)** | CNE (ex-CRE) Open Data | Real-time Magna, Premium & Diesel prices by GPS radius or state | `$2.00 / 1,000` stations |
+| **[Mexico Gas Prices API (CNE)](https://apify.com/mibaowlaw/mx-fuel-prices-cne)** | CNE (ex-CRE) Open Data | Current Magna, Premium & Diesel prices by GPS radius or state | `$2.00 / 1,000` stations |
 | **[Mexico Government Tenders API (ComprasMX)](https://apify.com/mibaowlaw/mx-comprasmx-tenders-scraper)** | ComprasMX Open Data | Federal *licitaciones públicas*, CUCoP codes & deadlines | `$15.00 / 1,000` tenders |
 | **[Mexico Trademark Search API (IMPI)](https://apify.com/mibaowlaw/mx-impi-trademark-monitor)** | IMPI Marcanet 2.0 | Brand clearance, Nice class lookup & expiration tracking | `$20.00 / 1,000` records |
 | **[Mexico B2B Leads API (INEGI DENUE)](https://apify.com/mibaowlaw/mx-inegi-denue-prospector)** | INEGI DENUE (5M+ businesses) | B2B prospecting by SCIAN activity, state or GPS radius | `$3.00 / 1,000` leads |
+| **[Mexico Gas Prices API & MCP Server](https://apify.com/mibaowlaw/mexico-gas-prices-mcp-server-live-cne-fuel-prices-by-station)** | CNE + INEGI DENUE | Price trends, price changes, city rankings and station reports for AI agents | from `$0.01` per tool call |
+| **[Home Depot Mexico Scraper & API](https://apify.com/mibaowlaw/home-depot-mexico-mcp-server-prices-stock-by-store-deals)** | homedepot.com.mx public catalog | Prices, promotions and stock by store | `$2.00 / 1,000` products |

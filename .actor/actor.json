@@ -1,8 +1,8 @@
 {
     "actorSpecification": 1,
     "name": "mx-comprasmx-tenders-scraper",
-    "title": "Mexico Government Tenders API - ComprasMX Licitaciones (MCP)",
-    "description": "Open and historical Mexican federal public procurement procedures (licitaciones públicas, invitaciones a cuando menos tres personas, adjudicaciones directas) from the official ComprasMX open data. Filter by keyword, CUCoP / partida, procedure type and status. Flat JSON for AI agents. Pay per tender.",
+    "title": "ComprasMX Scraper - Mexico Government Tenders",
+    "description": "Find open Mexican government tenders (licitaciones públicas) from ComprasMX, the platform that replaced CompraNet. Filter by keyword, CUCoP, procedure type and status. Get buyer, publication date, clarification meeting and proposal deadline. For bid alerts and B2G sales. JSON, CSV or Excel.",
     "version": "1.0",
     "buildTag": "latest",
     "minMemoryMbytes": 256,
