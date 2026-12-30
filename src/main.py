@@ -61,7 +61,7 @@ async def main() -> None:
             pushed += 1
             if charge is not None and charge.event_charge_limit_reached:
                 Actor.log.info("Max charge limit reached after %d tenders; stopping cleanly.", pushed)
-                await Actor.set_status_message(f"Stopped at charge limit after {pushed} tenders.")
+                await Actor.set_status_message(f"Stopped at charge limit after {pushed} tenders.", is_terminal=True)
                 break
         else:
-            await Actor.set_status_message(f"Done: {pushed} tenders returned ({total} matched).")
+            await Actor.set_status_message(f"Done: {pushed} tenders returned ({total} matched).", is_terminal=True)
